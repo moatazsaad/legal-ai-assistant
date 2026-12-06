@@ -2,6 +2,8 @@
   <img src="./assets/readme/hero.svg" width="100%" alt="Legal AI Assistant: retrieval-augmented question answering over contract clauses. Example: 'Which law governs this agreement?' retrieves two governing-law provisions and one severability provision, and the answer is written only from them. Recall@3 0.95 and MRR@5 0.925 on 20 labeled questions.">
 </h1>
 
+<p align="center"><a href="https://github.com/moatazsaad/legal-ai-assistant/actions/workflows/tests.yml"><img src="https://github.com/moatazsaad/legal-ai-assistant/actions/workflows/tests.yml/badge.svg" alt="tests"></a></p>
+
 A retrieval-augmented generation (RAG) system that answers plain-English questions about contract clauses. It shows the clauses it used and is measured with standard retrieval metrics. It's deployed with Docker on AWS EC2 and Google Kubernetes Engine.
 
 ## Why retrieval first
@@ -41,7 +43,7 @@ flowchart LR
 
 **Second-weakest:** *"What legal authority resolves disputes?"* puts a `general` clause first and governing law second (reciprocal rank 0.5).
 
-Both numbers were reproduced from a clean environment with the pinned `requirements.txt` (Dec 2026). Keep `transformers==4.54.0`: version 5 removed the `text2text-generation` pipeline this app uses.
+Both numbers were reproduced in a fresh Python 3.13 environment with the pinned `requirements.txt` (Dec 2026). Keep `transformers==4.54.0`: version 5 removed the `text2text-generation` pipeline this app uses.
 
 **What these numbers don't show:**
 - 20 questions is small. One more miss moves Recall@3 by 0.05.
@@ -54,6 +56,8 @@ python -m evaluation.eval_mrr
 ```
 
 ## Run it
+
+Python 3.13.
 
 ```bash
 git clone https://github.com/moatazsaad/legal-ai-assistant.git
@@ -74,12 +78,21 @@ docker run -p 8000:8000 legal-ai-assistant
 
 Kubernetes: `kubectl apply -f deployment.yaml -f service.yaml` (image `moatazosama/legal-ai-assistant:latest`).
 
+## Tests
+
+```bash
+pip install -r requirements-dev.txt     # numpy, pandas, pytest only
+pytest -q
+```
+
+14 unit tests cover the retrieval logic: clause-type keyword detection, cosine scoring, the +0.10 boost changing the ranking, top-k, prompt construction (every provision plus the "insufficient context" fallback), and input validation. A fake embedder replaces the model, so tests run in seconds with no downloads. CI also checks that `requirements.txt` can actually be installed together.
+
 ## Next steps
 
 1. Score the generated answers against the reference answers (faithfulness + correctness), not just retrieval.
 2. Grow the eval set to 100+ questions, with a held-out split the keywords were never tuned on.
 3. Compare the keyword boost on and off, so its value is measured rather than assumed.
-4. Add tests for retrieval and scoring, plus CI.
+4. Add an end-to-end test that runs the real models on a few questions (slow, so as a separate job).
 
 ## Project files
 
@@ -89,6 +102,7 @@ Kubernetes: `kubectl apply -f deployment.yaml -f service.yaml` (image `moatazosa
 | `app/fastapi_app.py` | Web form + `/ask` endpoint |
 | `streamlit_app.py` | Streamlit UI |
 | `evaluation/` | Labeled questions, Recall@K, MRR@K |
+| `tests/` | Unit tests for retrieval and prompt building |
 | `Dockerfile`, `deployment.yaml`, `service.yaml` | Container + Kubernetes |
 
 **Stack:** Python · sentence-transformers · Hugging Face Transformers · pandas · FastAPI · Streamlit · Docker · Kubernetes (GKE) · AWS EC2 · MIT License

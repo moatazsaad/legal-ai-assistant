@@ -7,6 +7,24 @@ from transformers import pipeline
 
 warnings.filterwarnings("ignore", category=FutureWarning)
 
+# Keywords that connect user questions to section names in the dataset.
+# A provision whose section is matched gets SECTION_BOOST added to its similarity.
+SECTION_KEYWORDS = {
+    "governing laws": ["governing law", "jurisdiction", "court", "venue", "state law"],
+    "notices": ["notice", "notices", "notify", "written notice"],
+    "entire agreements": ["entire agreement", "oral modification", "amendment", "waiver"],
+    "counterparts": ["counterpart", "counterparts"],
+    "severability": ["severability", "unenforceable", "invalid provision"],
+    "general": ["general", "miscellaneous"],
+    "taxes": ["tax", "taxes", "withholding", "tax consequences"],
+    "insurances": ["insurance", "insured", "premiums", "coverage"],
+    "confidentiality": ["confidential", "confidentiality", "nda", "non-disclosure"],
+    "capitalization": ["capital stock", "shares", "stock", "equity"]
+}
+
+SECTION_BOOST = 0.10
+
+
 class LegalAIAssistant:
     # def __init__(self, embedding_model="all-MiniLM-L6-v2", llm_model="google/flan-t5-base", device=-1):
     def __init__(self, embedding_model="all-MiniLM-L6-v2", llm_model="google/flan-t5-small", device=-1):
@@ -30,18 +48,7 @@ class LegalAIAssistant:
             raise RuntimeError(f"Error loading LLM model: {e}")
 
         # Keywords to help connect user questions to section names in dataset
-        self.section_keywords = {
-            "governing laws": ["governing law", "jurisdiction", "court", "venue", "state law"],
-            "notices": ["notice", "notices", "notify", "written notice"],
-            "entire agreements": ["entire agreement", "oral modification", "amendment", "waiver"],
-            "counterparts": ["counterpart", "counterparts"],
-            "severability": ["severability", "unenforceable", "invalid provision"],
-            "general": ["general", "miscellaneous"],
-            "taxes": ["tax", "taxes", "withholding", "tax consequences"],
-            "insurances": ["insurance", "insured", "premiums", "coverage"],
-            "confidentiality": ["confidential", "confidentiality", "nda", "non-disclosure"],
-            "capitalization": ["capital stock", "shares", "stock", "equity"]
-        }
+        self.section_keywords = {k: list(v) for k, v in SECTION_KEYWORDS.items()}
 
     def get_embeddings(self, texts):
         # Turn one text into a list so the model can process it
@@ -94,7 +101,7 @@ class LegalAIAssistant:
         inferred_sections = self.infer_sections_from_question(question)
         if inferred_sections:
             ranked_df["section_boost"] = ranked_df["section"].apply(
-                lambda x: 0.10 if self.clean_text(x) in inferred_sections else 0.0
+                lambda x: SECTION_BOOST if self.clean_text(x) in inferred_sections else 0.0
             )
             ranked_df["final_score"] = ranked_df["similarity"] + ranked_df["section_boost"]
 
