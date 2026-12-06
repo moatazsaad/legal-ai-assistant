@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="t d">
+  <title id="t">Legal AI Assistant</title>
+  <desc id="d">Retrieval-augmented question answering over contract clauses. Example: the question "Which law governs this agreement?" retrieves governing-law provisions at ranks 1 and 2 and a severability provision at rank 3; the answer is generated only from those provisions. Measured on 20 labeled questions: Recall at 3 of 0.95 and MRR at 5 of 0.925.</desc>
+  <rect width="1200" height="440" rx="26" fill="#0B1220"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="56" y="80" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="17" letter-spacing="2" fill="#F5A524">RAG · CONTRACT CLAUSES</text>
+    <text x="54" y="148" font-size="56" font-weight="700" fill="#F3F5F9">Legal AI</text>
+    <text x="54" y="210" font-size="56" font-weight="700" fill="#F3F5F9">Assistant</text>
+    <text x="56" y="262" font-size="23" fill="#C9D2E3">Ask a question about a contract.</text>
+    <text x="56" y="294" font-size="23" fill="#C9D2E3">Get the clauses first, then an answer</text>
+    <text x="56" y="326" font-size="23" fill="#C9D2E3">written only from those clauses.</text>
+    <g transform="translate(56 352)">
+      <rect width="168" height="56" rx="12" fill="#111A2E" stroke="#26344F"/>
+      <text x="16" y="25" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="14" fill="#8B97AD">RECALL@3</text>
+      <text x="16" y="47" font-size="20" font-weight="700" fill="#2DD4BF">0.95</text>
+      <rect x="180" width="168" height="56" rx="12" fill="#111A2E" stroke="#26344F"/>
+      <text x="196" y="25" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="14" fill="#8B97AD">MRR@5</text>
+      <text x="196" y="47" font-size="20" font-weight="700" fill="#2DD4BF">0.925</text>
+      <text x="364" y="24" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="15" fill="#8B97AD">20 labeled</text>
+      <text x="364" y="46" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="15" fill="#8B97AD">questions</text>
+    </g>
+  </g>
+  <g transform="translate(628 40)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <rect width="516" height="376" rx="16" fill="#111A2E" stroke="#26344F" stroke-width="2"/>
+    <text x="24" y="38" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="15" fill="#5E6B84">RETRIEVAL · TOP 3 PROVISIONS</text>
+    <rect x="24" y="54" width="468" height="46" rx="12" fill="#1A2540"/>
+    <text x="42" y="84" font-size="20" fill="#F3F5F9">“Which law governs this agreement?”</text>
+    <g transform="translate(24 124)">
+      <text x="0" y="22" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="18" fill="#F5A524">#1</text>
+      <rect x="44" y="0" width="424" height="34" rx="8" fill="none" stroke="#2DD4BF" stroke-width="1.5"/>
+      <text x="60" y="23" font-size="18" fill="#F3F5F9">Governing law</text>
+      <text x="452" y="23" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="15" fill="#2DD4BF" text-anchor="end">match</text>
+    </g>
+    <g transform="translate(24 170)">
+      <text x="0" y="22" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="18" fill="#F5A524">#2</text>
+      <rect x="44" y="0" width="424" height="34" rx="8" fill="none" stroke="#2DD4BF" stroke-width="1.5"/>
+      <text x="60" y="23" font-size="18" fill="#F3F5F9">Governing law</text>
+      <text x="452" y="23" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="15" fill="#2DD4BF" text-anchor="end">match</text>
+    </g>
+    <g transform="translate(24 216)">
+      <text x="0" y="22" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="18" fill="#5E6B84">#3</text>
+      <rect x="44" y="0" width="424" height="34" rx="8" fill="none" stroke="#3A4864" stroke-width="1.5"/>
+      <text x="60" y="23" font-size="18" fill="#8B97AD">Severability</text>
+    </g>
+    <path d="M24 272 H492" stroke="#26344F" stroke-width="2"/>
+    <text x="24" y="302" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="15" fill="#F5A524">ANSWER</text>
+    <text x="24" y="330" font-size="18" fill="#C9D2E3">Generated from these provisions only, or</text>
+    <text x="24" y="352" font-size="18" fill="#C9D2E3">“The context is insufficient.”</text>
+  </g>
+</svg>
